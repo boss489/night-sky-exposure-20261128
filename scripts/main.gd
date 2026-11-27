@@ -152,30 +152,40 @@ func _render_tutorial() -> void:
 func _settings() -> void:
 	var row_a := HBoxContainer.new()
 	body.add_child(row_a)
-	row_a.add_child(label("조리개  %d / 3" % model.aperture, 16, GOLD))
+	var a_caption := label("조리개  %d / 3" % model.aperture, 16, GOLD)
+	a_caption.autowrap_mode = TextServer.AUTOWRAP_OFF
+	a_caption.custom_minimum_size.x = 118
+	row_a.add_child(a_caption)
 	var flexible := Control.new()
 	flexible.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row_a.add_child(flexible)
 	var less_a := button("−", false)
 	less_a.custom_minimum_size.x = 55
+	less_a.size_flags_horizontal = Control.SIZE_SHRINK_END
 	less_a.pressed.connect(func(): _change_a(-1))
 	row_a.add_child(less_a)
 	var more_a := button("+", false)
 	more_a.custom_minimum_size.x = 55
+	more_a.size_flags_horizontal = Control.SIZE_SHRINK_END
 	more_a.pressed.connect(func(): _change_a(1))
 	row_a.add_child(more_a)
 	var row_e := HBoxContainer.new()
 	body.add_child(row_e)
-	row_e.add_child(label("노출  %d / 4" % model.exposure, 16, CYAN))
+	var e_caption := label("노출  %d / 4" % model.exposure, 16, CYAN)
+	e_caption.autowrap_mode = TextServer.AUTOWRAP_OFF
+	e_caption.custom_minimum_size.x = 118
+	row_e.add_child(e_caption)
 	var gap := Control.new()
 	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row_e.add_child(gap)
 	var less_e := button("−", false)
 	less_e.custom_minimum_size.x = 55
+	less_e.size_flags_horizontal = Control.SIZE_SHRINK_END
 	less_e.pressed.connect(func(): _change_e(-1))
 	row_e.add_child(less_e)
 	var more_e := button("+", false)
 	more_e.custom_minimum_size.x = 55
+	more_e.size_flags_horizontal = Control.SIZE_SHRINK_END
 	more_e.pressed.connect(func(): _change_e(1))
 	row_e.add_child(more_e)
 
